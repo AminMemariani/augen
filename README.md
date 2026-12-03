@@ -41,11 +41,16 @@ For detailed API docs and advanced usage, see [Documentation.md](Documentation.m
 
 **SDK:** Flutter >= 3.3.0, Dart >= 3.9.2
 
+Augen itself depends only on `package:flutter/widgets.dart`, so it works with
+or without Material. Flutter 3.47+ deprecates `package:flutter/material.dart`
+in favour of [`material_ui`](https://pub.dev/packages/material_ui); the example
+apps use `material_ui` (which requires Flutter 3.47+).
+
 ## Installation
 
 ```yaml
 dependencies:
-  augen: ^1.5.0
+  augen: ^1.5.1
 ```
 
 ```bash

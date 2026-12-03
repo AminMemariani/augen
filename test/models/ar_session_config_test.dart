@@ -44,10 +44,7 @@ void main() {
     test('fromMap includes marker fields', () {
       final config = ARSessionConfig.fromMap({
         'markerTracking': true,
-        'markerDetectionOptions': {
-          'maxDetectionFps': 25,
-          'debug': true,
-        },
+        'markerDetectionOptions': {'maxDetectionFps': 25, 'debug': true},
       });
       expect(config.markerTracking, true);
       expect(config.markerDetectionOptions, isNotNull);

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
-import 'package:flutter/foundation.dart' show debugPrint, kDebugMode, visibleForTesting;
+import 'package:flutter/foundation.dart'
+    show debugPrint, kDebugMode, visibleForTesting;
 import 'package:flutter/services.dart'
     show MissingPluginException, PlatformException, rootBundle;
 import 'models/ar_anchor.dart';
@@ -139,7 +140,9 @@ class AugenController {
       return await check();
     } on MissingPluginException catch (e) {
       if (kDebugMode) {
-        debugPrint('[augen] $name is not implemented on this platform: ${e.message}');
+        debugPrint(
+          '[augen] $name is not implemented on this platform: ${e.message}',
+        );
       }
       return false;
     } on PlatformException catch (e) {
@@ -161,10 +164,7 @@ class AugenController {
   /// (e.g. `setImageTrackingEnabled`). Silently no-ops if the controller is
   /// disposed; surfaces real failures through [errorStream] without
   /// crashing the caller.
-  Future<bool> _safeToggle(
-    String name,
-    Future<void> Function() op,
-  ) async {
+  Future<bool> _safeToggle(String name, Future<void> Function() op) async {
     if (_isDisposed) {
       if (kDebugMode) {
         debugPrint('[augen] $name ignored — controller is disposed');
@@ -175,9 +175,7 @@ class AugenController {
       await op();
       return true;
     } on MissingPluginException catch (e) {
-      _errorController.add(
-        '$name is not supported on this platform.',
-      );
+      _errorController.add('$name is not supported on this platform.');
       if (kDebugMode) {
         debugPrint('[augen] $name MissingPluginException: ${e.message}');
       }
@@ -891,10 +889,7 @@ class AugenController {
   }) async {
     if (_isDisposed) throw StateError('Controller is disposed');
     try {
-      await _backend.stopBlendSet({
-        'nodeId': nodeId,
-        'blendSetId': blendSetId,
-      });
+      await _backend.stopBlendSet({'nodeId': nodeId, 'blendSetId': blendSetId});
     } on PlatformException catch (e) {
       _errorController.add('Failed to stop blend set: ${e.message}');
       rethrow;
@@ -1613,9 +1608,7 @@ class AugenController {
     if (_isDisposed) throw StateError('Controller is disposed');
     try {
       final result = await _backend.getOcclusions();
-      return result
-          .map((e) => AROcclusion.fromMap(e))
-          .toList();
+      return result.map((e) => AROcclusion.fromMap(e)).toList();
     } on PlatformException catch (e) {
       _errorController.add('Failed to get occlusions: ${e.message}');
       rethrow;
@@ -1696,13 +1689,11 @@ class AugenController {
   ///
   /// Never throws — returns `false` if the controller is disposed, the
   /// native method is missing, or the platform reports an error.
-  Future<bool> isOcclusionSupported() => _safeSupportCheck(
-    'isOcclusionSupported',
-    () async {
-      final result = await _backend.invokeMethod('isOcclusionSupported');
-      return result is bool ? result : false;
-    },
-  );
+  Future<bool> isOcclusionSupported() =>
+      _safeSupportCheck('isOcclusionSupported', () async {
+        final result = await _backend.invokeMethod('isOcclusionSupported');
+        return result is bool ? result : false;
+      });
 
   /// Get occlusion capabilities
   Future<Map<String, dynamic>> getOcclusionCapabilities() async {
@@ -1723,13 +1714,11 @@ class AugenController {
   ///
   /// Never throws — returns `false` if the controller is disposed, the
   /// native method is missing, or the platform reports an error.
-  Future<bool> isPhysicsSupported() => _safeSupportCheck(
-    'isPhysicsSupported',
-    () async {
-      final result = await _backend.invokeMethod('isPhysicsSupported');
-      return result is bool ? result : false;
-    },
-  );
+  Future<bool> isPhysicsSupported() =>
+      _safeSupportCheck('isPhysicsSupported', () async {
+        final result = await _backend.invokeMethod('isPhysicsSupported');
+        return result is bool ? result : false;
+      });
 
   /// Initialize physics world with configuration
   Future<void> initializePhysics(PhysicsWorldConfig config) async {
@@ -1943,9 +1932,7 @@ class AugenController {
     if (_isDisposed) throw StateError('Controller is disposed');
     try {
       final result = await _backend.getPhysicsBodies();
-      return result
-          .map((e) => ARPhysicsBody.fromMap(e))
-          .toList();
+      return result.map((e) => ARPhysicsBody.fromMap(e)).toList();
     } on PlatformException catch (e) {
       _errorController.add('Failed to get physics bodies: ${e.message}');
       rethrow;
@@ -1957,9 +1944,7 @@ class AugenController {
     if (_isDisposed) throw StateError('Controller is disposed');
     try {
       final result = await _backend.getPhysicsConstraints();
-      return result
-          .map((e) => PhysicsConstraint.fromMap(e))
-          .toList();
+      return result.map((e) => PhysicsConstraint.fromMap(e)).toList();
     } on PlatformException catch (e) {
       _errorController.add('Failed to get physics constraints: ${e.message}');
       rethrow;
@@ -1999,13 +1984,11 @@ class AugenController {
   ///
   /// Never throws — returns `false` if the controller is disposed, the
   /// native method is missing, or the platform reports an error.
-  Future<bool> isMultiUserSupported() => _safeSupportCheck(
-    'isMultiUserSupported',
-    () async {
-      final result = await _backend.invokeMethod('isMultiUserSupported');
-      return result is bool ? result : false;
-    },
-  );
+  Future<bool> isMultiUserSupported() =>
+      _safeSupportCheck('isMultiUserSupported', () async {
+        final result = await _backend.invokeMethod('isMultiUserSupported');
+        return result is bool ? result : false;
+      });
 
   /// Create a new multi-user session
   Future<String> createMultiUserSession({
@@ -2043,7 +2026,11 @@ class AugenController {
   }) async {
     if (_isDisposed) throw StateError('Controller is disposed');
     try {
-      await _backend.joinMultiUserSession(sessionId, displayName: displayName, password: password);
+      await _backend.joinMultiUserSession(
+        sessionId,
+        displayName: displayName,
+        password: password,
+      );
     } on PlatformException catch (e) {
       _errorController.add('Failed to join multi-user session: ${e.message}');
       rethrow;
@@ -2079,9 +2066,7 @@ class AugenController {
     if (_isDisposed) throw StateError('Controller is disposed');
     try {
       final result = await _backend.getMultiUserParticipants();
-      return result
-          .map((e) => MultiUserParticipant.fromMap(e))
-          .toList();
+      return result.map((e) => MultiUserParticipant.fromMap(e)).toList();
     } on PlatformException catch (e) {
       _errorController.add(
         'Failed to get multi-user participants: ${e.message}',
@@ -2151,9 +2136,7 @@ class AugenController {
     if (_isDisposed) throw StateError('Controller is disposed');
     try {
       final result = await _backend.getSharedObjects();
-      return result
-          .map((e) => MultiUserSharedObject.fromMap(e))
-          .toList();
+      return result.map((e) => MultiUserSharedObject.fromMap(e)).toList();
     } on PlatformException catch (e) {
       _errorController.add(
         'Failed to get multi-user shared objects: ${e.message}',
@@ -2217,13 +2200,11 @@ class AugenController {
   ///
   /// Never throws — returns `false` if the controller is disposed, the
   /// native method is missing, or the platform reports an error.
-  Future<bool> isLightingSupported() => _safeSupportCheck(
-    'isLightingSupported',
-    () async {
-      final result = await _backend.invokeMethod('isLightingSupported');
-      return result is bool ? result : false;
-    },
-  );
+  Future<bool> isLightingSupported() =>
+      _safeSupportCheck('isLightingSupported', () async {
+        final result = await _backend.invokeMethod('isLightingSupported');
+        return result is bool ? result : false;
+      });
 
   /// Get lighting capabilities
   Future<Map<String, dynamic>> getLightingCapabilities() async {
@@ -2283,9 +2264,7 @@ class AugenController {
     if (_isDisposed) throw StateError('Controller is disposed');
     try {
       final result = await _backend.getLights();
-      return result
-          .map((light) => ARLight.fromMap(light))
-          .toList();
+      return result.map((light) => ARLight.fromMap(light)).toList();
     } on PlatformException catch (e) {
       _errorController.add('Failed to get lights: ${e.message}');
       rethrow;
@@ -2321,7 +2300,12 @@ class AugenController {
     if (_isDisposed) throw StateError('Controller is disposed');
     try {
       final result = await _backend.getLightingConfig();
-      if (result == null) throw PlatformException(code: 'NOT_FOUND', message: 'No lighting config');
+      if (result == null) {
+        throw PlatformException(
+          code: 'NOT_FOUND',
+          message: 'No lighting config',
+        );
+      }
       return ARLightingConfig.fromMap(result);
     } on PlatformException catch (e) {
       _errorController.add('Failed to get lighting config: ${e.message}');
@@ -2489,15 +2473,13 @@ class AugenController {
   ///
   /// Never throws — returns `false` if the controller is disposed, the
   /// native method is missing, or the platform reports an error.
-  Future<bool> isEnvironmentalProbesSupported() => _safeSupportCheck(
-    'isEnvironmentalProbesSupported',
-    () async {
-      final result = await _backend.invokeMethod(
-        'isEnvironmentalProbesSupported',
-      );
-      return result is bool ? result : false;
-    },
-  );
+  Future<bool> isEnvironmentalProbesSupported() =>
+      _safeSupportCheck('isEnvironmentalProbesSupported', () async {
+        final result = await _backend.invokeMethod(
+          'isEnvironmentalProbesSupported',
+        );
+        return result is bool ? result : false;
+      });
 
   /// Get environmental probes capabilities
   Future<Map<String, dynamic>> getEnvironmentalProbesCapabilities() async {
@@ -2614,7 +2596,9 @@ class AugenController {
     if (_isDisposed) throw StateError('Controller is disposed');
     try {
       final result = await _backend.getEnvironmentalProbeConfig();
-      if (result == null) throw PlatformException(code: 'NOT_FOUND', message: 'No probe config');
+      if (result == null) {
+        throw PlatformException(code: 'NOT_FOUND', message: 'No probe config');
+      }
       return AREnvironmentalProbeConfig.fromMap(result);
     } on PlatformException catch (e) {
       _errorController.add(
@@ -2854,7 +2838,9 @@ class AugenController {
     try {
       return await _backend.isMarkerTrackingEnabled();
     } on PlatformException catch (e) {
-      _errorController.add('Failed to check marker tracking status: ${e.message}');
+      _errorController.add(
+        'Failed to check marker tracking status: ${e.message}',
+      );
       return false;
     }
   }
@@ -2872,12 +2858,16 @@ class AugenController {
   }
 
   /// Set marker detection options
-  Future<void> setMarkerDetectionOptions(ARMarkerDetectionOptions options) async {
+  Future<void> setMarkerDetectionOptions(
+    ARMarkerDetectionOptions options,
+  ) async {
     if (_isDisposed) throw StateError('Controller is disposed');
     try {
       await _backend.setMarkerDetectionOptions(options.toMap());
     } on PlatformException catch (e) {
-      _errorController.add('Failed to set marker detection options: ${e.message}');
+      _errorController.add(
+        'Failed to set marker detection options: ${e.message}',
+      );
       rethrow;
     }
   }
@@ -2905,7 +2895,9 @@ class AugenController {
         'nodeData': nodeData,
       });
     } on PlatformException catch (e) {
-      _errorController.add('Failed to add node to tracked marker: ${e.message}');
+      _errorController.add(
+        'Failed to add node to tracked marker: ${e.message}',
+      );
       rethrow;
     }
   }
@@ -2916,7 +2908,9 @@ class AugenController {
     try {
       await _backend.removeNodeFromTrackedMarker(nodeId);
     } on PlatformException catch (e) {
-      _errorController.add('Failed to remove node from tracked marker: ${e.message}');
+      _errorController.add(
+        'Failed to remove node from tracked marker: ${e.message}',
+      );
       rethrow;
     }
   }

@@ -171,8 +171,9 @@ class WasmMarkerDetector {
       if (_trackedMarkersController.isClosed) return;
       // W2: allocate DateTime.now() once per batch instead of per marker.
       final batchTime = DateTime.now();
-      final markers =
-          results.toDart.map((r) => _convertResult(r, batchTime)).toList();
+      final markers = results.toDart
+          .map((r) => _convertResult(r, batchTime))
+          .toList();
       _trackedMarkersController.add(markers);
     } catch (e) {
       // Only report unexpected errors to the error stream

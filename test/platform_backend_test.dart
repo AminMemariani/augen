@@ -18,26 +18,26 @@ void main() {
 
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(channel, (MethodCall call) async {
-        capturedCalls.add(call);
-        // Return sensible defaults per method
-        switch (call.method) {
-          case 'isARSupported':
-            return true;
-          case 'hitTest':
-            return <Map<String, dynamic>>[];
-          case 'addAnchor':
-            return {
-              'id': 'a1',
-              'position': {'x': 0.0, 'y': 0.0, 'z': 0.0},
-              'rotation': {'x': 0.0, 'y': 0.0, 'z': 0.0, 'w': 1.0},
-              'timestamp': DateTime.now().millisecondsSinceEpoch,
-            };
-          case 'createPhysicsBody':
-            return 'body1';
-          default:
-            return null;
-        }
-      });
+            capturedCalls.add(call);
+            // Return sensible defaults per method
+            switch (call.method) {
+              case 'isARSupported':
+                return true;
+              case 'hitTest':
+                return <Map<String, dynamic>>[];
+              case 'addAnchor':
+                return {
+                  'id': 'a1',
+                  'position': {'x': 0.0, 'y': 0.0, 'z': 0.0},
+                  'rotation': {'x': 0.0, 'y': 0.0, 'z': 0.0, 'w': 1.0},
+                  'timestamp': DateTime.now().millisecondsSinceEpoch,
+                };
+              case 'createPhysicsBody':
+                return 'body1';
+              default:
+                return null;
+            }
+          });
     });
 
     tearDown(() {
@@ -48,10 +48,13 @@ void main() {
 
     // ===== Lifecycle methods =====
 
-    test('initialize routes through backend with correct method name', () async {
-      await controller.initialize(const ARSessionConfig());
-      expect(capturedCalls.any((c) => c.method == 'initialize'), isTrue);
-    });
+    test(
+      'initialize routes through backend with correct method name',
+      () async {
+        await controller.initialize(const ARSessionConfig());
+        expect(capturedCalls.any((c) => c.method == 'initialize'), isTrue);
+      },
+    );
 
     test('pause routes through backend', () async {
       await controller.pause();
@@ -149,10 +152,7 @@ void main() {
     });
 
     test('removeMarkerTarget throws UnsupportedError on mobile', () {
-      expect(
-        () => controller.removeMarkerTarget('m1'),
-        throwsUnsupportedError,
-      );
+      expect(() => controller.removeMarkerTarget('m1'), throwsUnsupportedError);
     });
 
     test('getTrackedMarkers throws UnsupportedError on mobile', () {

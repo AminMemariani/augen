@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:augen/augen.dart' hide AnimationStatus;
 
 /// Demonstrates web marker-based AR using AugenView with marker tracking.
@@ -229,10 +229,7 @@ class _WebMarkerDemoState extends State<WebMarkerDemo> {
               children: [
                 _debugRow('📷 Camera', _cameraStatus),
                 _debugRow('🔍 Detector', _detectorStatus),
-                _debugRow(
-                  '🎯 Marker',
-                  _markerVisible ? 'VISIBLE ✅' : 'Lost ❌',
-                ),
+                _debugRow('🎯 Marker', _markerVisible ? 'VISIBLE ✅' : 'Lost ❌'),
                 _debugRow(
                   '📊 Confidence',
                   '${(_confidence * 100).toStringAsFixed(1)}%',

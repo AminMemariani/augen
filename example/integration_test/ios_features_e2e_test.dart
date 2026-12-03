@@ -12,7 +12,7 @@
 import 'dart:async';
 
 import 'package:augen/augen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -40,10 +40,20 @@ Future<AugenController> _startSession(WidgetTester tester) async {
   for (var i = 0; i < 50 && !completer.isCompleted; i++) {
     await tester.pump(const Duration(milliseconds: 100));
   }
-  final controller = await completer.future.timeout(const Duration(seconds: 10));
-  expect(await controller.isARSupported(), isTrue, reason: 'ARKit must be supported');
+  final controller = await completer.future.timeout(
+    const Duration(seconds: 10),
+  );
+  expect(
+    await controller.isARSupported(),
+    isTrue,
+    reason: 'ARKit must be supported',
+  );
   await controller.initialize(
-    const ARSessionConfig(planeDetection: true, lightEstimation: true, autoFocus: true),
+    const ARSessionConfig(
+      planeDetection: true,
+      lightEstimation: true,
+      autoFocus: true,
+    ),
   );
   // Let the session spin up and deliver a few frames.
   await _settle(tester, const Duration(seconds: 2));
@@ -69,12 +79,26 @@ ARNode _cube(String id, {Vector3 position = const Vector3(0, 0, -0.6)}) =>
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Core: nodes, anchors, hit test, pause/resume/reset', (tester) async {
+  testWidgets('Core: nodes, anchors, hit test, pause/resume/reset', (
+    tester,
+  ) async {
     final c = await _startSession(tester);
 
     await c.addNode(_cube('core_cube'));
-    await c.addNode(ARNode(id: 'core_sphere', type: NodeType.sphere, position: const Vector3(0.2, 0, -0.6)));
-    await c.updateNode(ARNode(id: 'core_cube', type: NodeType.cube, position: const Vector3(0, 0.1, -0.6)));
+    await c.addNode(
+      ARNode(
+        id: 'core_sphere',
+        type: NodeType.sphere,
+        position: const Vector3(0.2, 0, -0.6),
+      ),
+    );
+    await c.updateNode(
+      ARNode(
+        id: 'core_cube',
+        type: NodeType.cube,
+        position: const Vector3(0, 0.1, -0.6),
+      ),
+    );
 
     final anchor = await c.addAnchor(const Vector3(0, 0, -1));
     expect(anchor, isNotNull);
@@ -91,41 +115,58 @@ void main() {
     await _stop(tester, c);
   });
 
-  testWidgets('Animation: built-in clips, blending, transitions, state machine', (tester) async {
-    final c = await _startSession(tester);
-    await c.addNode(_cube('anim_node'));
+  testWidgets(
+    'Animation: built-in clips, blending, transitions, state machine',
+    (tester) async {
+      final c = await _startSession(tester);
+      await c.addNode(_cube('anim_node'));
 
-    final clips = await c.getAvailableAnimations('anim_node');
-    expect(clips, isNotEmpty, reason: 'primitives expose built-in procedural clips');
-    final clip = clips.contains('spin') ? 'spin' : clips.first;
+      final clips = await c.getAvailableAnimations('anim_node');
+      expect(
+        clips,
+        isNotEmpty,
+        reason: 'primitives expose built-in procedural clips',
+      );
+      final clip = clips.contains('spin') ? 'spin' : clips.first;
 
-    final statuses = <dynamic>[];
-    final sub = c.animationStatusStream.listen(statuses.add);
+      final statuses = <dynamic>[];
+      final sub = c.animationStatusStream.listen(statuses.add);
 
-    await c.playAnimation(nodeId: 'anim_node', animationId: clip);
-    await _settle(tester, const Duration(milliseconds: 500));
-    await c.setAnimationSpeed(nodeId: 'anim_node', animationId: clip, speed: 2.0);
-    await c.pauseAnimation(nodeId: 'anim_node', animationId: clip);
-    await c.resumeAnimation(nodeId: 'anim_node', animationId: clip);
-    await c.seekAnimation(nodeId: 'anim_node', animationId: clip, time: 0.2);
-    await c.stopAnimation(nodeId: 'anim_node', animationId: clip);
-    await _settle(tester, const Duration(milliseconds: 300));
-    expect(statuses, isNotEmpty, reason: 'onAnimationStatus events must arrive');
+      await c.playAnimation(nodeId: 'anim_node', animationId: clip);
+      await _settle(tester, const Duration(milliseconds: 500));
+      await c.setAnimationSpeed(
+        nodeId: 'anim_node',
+        animationId: clip,
+        speed: 2.0,
+      );
+      await c.pauseAnimation(nodeId: 'anim_node', animationId: clip);
+      await c.resumeAnimation(nodeId: 'anim_node', animationId: clip);
+      await c.seekAnimation(nodeId: 'anim_node', animationId: clip, time: 0.2);
+      await c.stopAnimation(nodeId: 'anim_node', animationId: clip);
+      await _settle(tester, const Duration(milliseconds: 300));
+      expect(
+        statuses,
+        isNotEmpty,
+        reason: 'onAnimationStatus events must arrive',
+      );
 
-    await c.crossfadeToAnimation(
-      nodeId: 'anim_node',
-      fromAnimationId: clips.first,
-      toAnimationId: clips.last,
-      duration: 0.3,
-    );
-    await _settle(tester, const Duration(milliseconds: 500));
+      await c.crossfadeToAnimation(
+        nodeId: 'anim_node',
+        fromAnimationId: clips.first,
+        toAnimationId: clips.last,
+        duration: 0.3,
+      );
+      await _settle(tester, const Duration(milliseconds: 500));
 
-    expect(await c.getBoneHierarchy('anim_node'), isA<List<String>>());
-    await sub.cancel();
-    await _stop(tester, c);
-  });
+      expect(await c.getBoneHierarchy('anim_node'), isA<List<String>>());
+      await sub.cancel();
+      await _stop(tester, c);
+    },
+  );
 
-  testWidgets('Physics: bodies, forces, world config, constraints', (tester) async {
+  testWidgets('Physics: bodies, forces, world config, constraints', (
+    tester,
+  ) async {
     final c = await _startSession(tester);
     expect(await c.isPhysicsSupported(), isTrue);
 
@@ -151,7 +192,10 @@ void main() {
     await c.applyForce(bodyId: bodyA, force: const Vector3(0, 5, 0));
     await c.applyImpulse(bodyId: bodyA, impulse: const Vector3(0.5, 0, 0));
     await c.setVelocity(bodyId: bodyB, velocity: const Vector3(0, 1, 0));
-    await c.setAngularVelocity(bodyId: bodyB, angularVelocity: const Vector3(0, 1, 0));
+    await c.setAngularVelocity(
+      bodyId: bodyB,
+      angularVelocity: const Vector3(0, 1, 0),
+    );
     await _settle(tester, const Duration(seconds: 1));
 
     final bodies = await c.getPhysicsBodies();
@@ -162,10 +206,15 @@ void main() {
       bodyBId: bodyB,
       type: PhysicsConstraintType.fixed,
     );
-    expect((await c.getPhysicsConstraints()).map((x) => x.id), contains(constraint));
+    expect(
+      (await c.getPhysicsConstraints()).map((x) => x.id),
+      contains(constraint),
+    );
     await c.removePhysicsConstraint(constraint);
 
-    await c.updatePhysicsWorldConfig(const PhysicsWorldConfig(gravity: Vector3(0, -5, 0)));
+    await c.updatePhysicsWorldConfig(
+      const PhysicsWorldConfig(gravity: Vector3(0, -5, 0)),
+    );
     expect((await c.getPhysicsWorldConfig()).gravity.y, closeTo(-5, 0.01));
 
     await c.pausePhysics();
@@ -179,62 +228,84 @@ void main() {
   testWidgets('Image tracking: targets from assets round-trip', (tester) async {
     final c = await _startSession(tester);
 
-    await c.addImageTarget(ARImageTarget(
-      id: 'poster',
-      name: 'Poster',
-      imagePath: 'assets/images/sample_poster.jpg',
-      physicalSize: const ImageTargetSize(0.3, 0.4),
-    ));
-    await c.addImageTarget(ARImageTarget(
-      id: 'card',
-      name: 'Card',
-      imagePath: 'assets/images/sample_card.jpg',
-      physicalSize: const ImageTargetSize(0.085, 0.055),
-    ));
-    expect((await c.getImageTargets()).map((t) => t.id), containsAll(['poster', 'card']));
+    await c.addImageTarget(
+      ARImageTarget(
+        id: 'poster',
+        name: 'Poster',
+        imagePath: 'assets/images/sample_poster.jpg',
+        physicalSize: const ImageTargetSize(0.3, 0.4),
+      ),
+    );
+    await c.addImageTarget(
+      ARImageTarget(
+        id: 'card',
+        name: 'Card',
+        imagePath: 'assets/images/sample_card.jpg',
+        physicalSize: const ImageTargetSize(0.085, 0.055),
+      ),
+    );
+    expect(
+      (await c.getImageTargets()).map((t) => t.id),
+      containsAll(['poster', 'card']),
+    );
 
     expect(await c.setImageTrackingEnabled(true), isTrue);
     expect(await c.isImageTrackingEnabled(), isTrue);
     expect(await c.getTrackedImages(), isA<List<ARTrackedImage>>());
 
     await c.removeImageTarget('card');
-    expect((await c.getImageTargets()).map((t) => t.id), isNot(contains('card')));
+    expect(
+      (await c.getImageTargets()).map((t) => t.id),
+      isNot(contains('card')),
+    );
     expect(await c.setImageTrackingEnabled(false), isTrue);
     await _stop(tester, c);
   });
 
-  testWidgets('Lighting: lights CRUD, config, shadows, ambient', (tester) async {
+  testWidgets('Lighting: lights CRUD, config, shadows, ambient', (
+    tester,
+  ) async {
     final c = await _startSession(tester);
     expect(await c.isLightingSupported(), isTrue);
     final caps = await c.getLightingCapabilities();
     expect(caps['maxLights'], greaterThan(0));
 
-    final light = await c.addLight(ARLight(
-      id: 'e2e_dir',
-      type: ARLightType.directional,
-      position: const Vector3(0, 2, 0),
-      rotation: const Quaternion(0, 0, 0, 1),
-      direction: const Vector3(0, -1, 0),
-      intensity: 1000,
-      createdAt: DateTime.now(),
-      lastModified: DateTime.now(),
-    ));
+    final light = await c.addLight(
+      ARLight(
+        id: 'e2e_dir',
+        type: ARLightType.directional,
+        position: const Vector3(0, 2, 0),
+        rotation: const Quaternion(0, 0, 0, 1),
+        direction: const Vector3(0, -1, 0),
+        intensity: 1000,
+        createdAt: DateTime.now(),
+        lastModified: DateTime.now(),
+      ),
+    );
     expect(light.id, 'e2e_dir');
-    await c.addLight(ARLight(
-      id: 'e2e_spot',
-      type: ARLightType.spot,
-      position: const Vector3(0, 1, -0.5),
-      rotation: const Quaternion(0, 0, 0, 1),
-      direction: const Vector3(0, -1, 0),
-      intensity: 800,
-      createdAt: DateTime.now(),
-      lastModified: DateTime.now(),
-    ));
-    expect((await c.getLights()).map((l) => l.id), containsAll(['e2e_dir', 'e2e_spot']));
+    await c.addLight(
+      ARLight(
+        id: 'e2e_spot',
+        type: ARLightType.spot,
+        position: const Vector3(0, 1, -0.5),
+        rotation: const Quaternion(0, 0, 0, 1),
+        direction: const Vector3(0, -1, 0),
+        intensity: 800,
+        createdAt: DateTime.now(),
+        lastModified: DateTime.now(),
+      ),
+    );
+    expect(
+      (await c.getLights()).map((l) => l.id),
+      containsAll(['e2e_dir', 'e2e_spot']),
+    );
 
     await c.updateLightIntensity(lightId: 'e2e_dir', intensity: 500);
     expect((await c.getLight('e2e_dir'))!.intensity, closeTo(500, 0.01));
-    await c.updateLightColor(lightId: 'e2e_dir', color: const Vector3(1, 0.5, 0.5));
+    await c.updateLightColor(
+      lightId: 'e2e_dir',
+      color: const Vector3(1, 0.5, 0.5),
+    );
     await c.setLightEnabled(lightId: 'e2e_spot', enabled: false);
     expect((await c.getLight('e2e_spot'))!.isEnabled, isFalse);
     await c.setLightCastShadows(lightId: 'e2e_dir', castShadows: true);
@@ -251,7 +322,9 @@ void main() {
     await _stop(tester, c);
   });
 
-  testWidgets('Occlusion: capabilities, enable, create/update/remove', (tester) async {
+  testWidgets('Occlusion: capabilities, enable, create/update/remove', (
+    tester,
+  ) async {
     final c = await _startSession(tester);
     expect(await c.isOcclusionSupported(), isTrue);
     final caps = await c.getOcclusionCapabilities();
@@ -267,7 +340,10 @@ void main() {
       scale: const Vector3(1, 1, 1),
     );
     expect((await c.getOcclusions()).map((o) => o.id), contains(id));
-    await c.updateOcclusion(occlusionId: id, position: const Vector3(0, -0.4, -1));
+    await c.updateOcclusion(
+      occlusionId: id,
+      position: const Vector3(0, -0.4, -1),
+    );
     expect(await c.getOcclusion(id), isNotNull);
     await c.removeOcclusion(id);
     expect((await c.getOcclusions()).map((o) => o.id), isNot(contains(id)));
@@ -277,38 +353,54 @@ void main() {
     await _stop(tester, c);
   });
 
-  testWidgets('Environmental probes: add/update/remove, config', (tester) async {
+  testWidgets('Environmental probes: add/update/remove, config', (
+    tester,
+  ) async {
     final c = await _startSession(tester);
     expect(await c.isEnvironmentalProbesSupported(), isTrue);
     final caps = await c.getEnvironmentalProbesCapabilities();
     expect(caps['supported'], isTrue);
 
-    final probe = await c.addEnvironmentalProbe(AREnvironmentalProbe(
-      id: 'e2e_probe',
-      type: ARProbeType.spherical,
-      position: const Vector3(0, 0, -1),
-      rotation: const Quaternion(0, 0, 0, 1),
-      scale: const Vector3(1, 1, 1),
-      influenceRadius: 2.0,
-      updateMode: ARProbeUpdateMode.automatic,
-      quality: ARProbeQuality.medium,
-      isActive: true,
-      captureReflections: true,
-      captureLighting: true,
-      textureResolution: 256,
-      isRealTime: true,
-      updateFrequency: 1.0,
-      confidence: 1.0,
-      createdAt: DateTime.now(),
-      lastModified: DateTime.now(),
-    ));
-    expect((await c.getEnvironmentalProbes()).map((p) => p.id), contains(probe.id));
+    final probe = await c.addEnvironmentalProbe(
+      AREnvironmentalProbe(
+        id: 'e2e_probe',
+        type: ARProbeType.spherical,
+        position: const Vector3(0, 0, -1),
+        rotation: const Quaternion(0, 0, 0, 1),
+        scale: const Vector3(1, 1, 1),
+        influenceRadius: 2.0,
+        updateMode: ARProbeUpdateMode.automatic,
+        quality: ARProbeQuality.medium,
+        isActive: true,
+        captureReflections: true,
+        captureLighting: true,
+        textureResolution: 256,
+        isRealTime: true,
+        updateFrequency: 1.0,
+        confidence: 1.0,
+        createdAt: DateTime.now(),
+        lastModified: DateTime.now(),
+      ),
+    );
+    expect(
+      (await c.getEnvironmentalProbes()).map((p) => p.id),
+      contains(probe.id),
+    );
 
-    await c.updateEnvironmentalProbePosition(probeId: probe.id, position: const Vector3(0, 0.2, -1));
-    await c.updateEnvironmentalProbeInfluenceRadius(probeId: probe.id, influenceRadius: 3.0);
+    await c.updateEnvironmentalProbePosition(
+      probeId: probe.id,
+      position: const Vector3(0, 0.2, -1),
+    );
+    await c.updateEnvironmentalProbeInfluenceRadius(
+      probeId: probe.id,
+      influenceRadius: 3.0,
+    );
     await c.forceEnvironmentalProbeUpdate(probe.id);
     expect(await c.getEnvironmentalProbe(probe.id), isNotNull);
-    expect(await c.getEnvironmentalProbeConfig(), isA<AREnvironmentalProbeConfig>());
+    expect(
+      await c.getEnvironmentalProbeConfig(),
+      isA<AREnvironmentalProbeConfig>(),
+    );
 
     await c.removeEnvironmentalProbe(probe.id);
     await c.clearEnvironmentalProbes();
@@ -316,10 +408,15 @@ void main() {
     await _stop(tester, c);
   });
 
-  testWidgets('Cloud anchors (on-device persistence): create/get/delete', (tester) async {
+  testWidgets('Cloud anchors (on-device persistence): create/get/delete', (
+    tester,
+  ) async {
     final c = await _startSession(tester);
     expect(await c.isCloudAnchorsSupported(), isTrue);
-    await c.setCloudAnchorConfig(maxCloudAnchors: 5, timeout: const Duration(seconds: 20));
+    await c.setCloudAnchorConfig(
+      maxCloudAnchors: 5,
+      timeout: const Duration(seconds: 20),
+    );
 
     final created = Completer<void>();
     final statusSub = c.cloudAnchorStatusStream.listen((s) {
@@ -347,31 +444,51 @@ void main() {
     } else {
       await expectLater(
         c.shareCloudAnchor(cloudId),
-        throwsA(isA<PlatformException>()
-            .having((e) => e.code, 'code', 'CLOUD_ANCHOR_NOT_READY')),
+        throwsA(
+          isA<PlatformException>().having(
+            (e) => e.code,
+            'code',
+            'CLOUD_ANCHOR_NOT_READY',
+          ),
+        ),
       );
     }
     await statusSub.cancel();
 
     await c.deleteCloudAnchor(cloudId);
-    expect((await c.getCloudAnchors()).map((a) => a.id), isNot(contains(cloudId)));
+    expect(
+      (await c.getCloudAnchors()).map((a) => a.id),
+      isNot(contains(cloudId)),
+    );
     await _stop(tester, c);
   });
 
-  testWidgets('Multi-user: host session, participants, shared objects', (tester) async {
+  testWidgets('Multi-user: host session, participants, shared objects', (
+    tester,
+  ) async {
     final c = await _startSession(tester);
     expect(await c.isMultiUserSupported(), isTrue);
 
-    final sessionId = await c.createMultiUserSession(name: 'e2e session', maxParticipants: 4);
+    final sessionId = await c.createMultiUserSession(
+      name: 'e2e session',
+      maxParticipants: 4,
+    );
     expect(sessionId, isNotEmpty);
     final session = await c.getMultiUserSession();
     expect(session, isNotNull);
-    expect(session!.participants, isNotEmpty, reason: 'local host is a participant');
+    expect(
+      session!.participants,
+      isNotEmpty,
+      reason: 'local host is a participant',
+    );
     expect(await c.getMultiUserParticipants(), isNotEmpty);
 
     await c.addNode(_cube('shared_cube'));
     final sharedId = await c.shareObject(nodeId: 'shared_cube');
-    expect((await c.getMultiUserSharedObjects()).map((o) => o.id), contains(sharedId));
+    expect(
+      (await c.getMultiUserSharedObjects()).map((o) => o.id),
+      contains(sharedId),
+    );
     await c.unshareObject(sharedId);
 
     await c.leaveMultiUserSession();
@@ -380,11 +497,16 @@ void main() {
   });
 
   // Runs last: switching to the front camera resets world tracking.
-  testWidgets('Face tracking: enable front-camera tracking and query faces', (tester) async {
+  testWidgets('Face tracking: enable front-camera tracking and query faces', (
+    tester,
+  ) async {
     final c = await _startSession(tester);
     expect(await c.setFaceTrackingEnabled(true), isTrue);
     expect(await c.isFaceTrackingEnabled(), isTrue);
-    await c.setFaceTrackingConfig(detectLandmarks: true, detectExpressions: true);
+    await c.setFaceTrackingConfig(
+      detectLandmarks: true,
+      detectExpressions: true,
+    );
     await _settle(tester, const Duration(seconds: 1));
     expect(await c.getTrackedFaces(), isA<List<ARFace>>());
     expect(await c.setFaceTrackingEnabled(false), isTrue);
@@ -392,7 +514,9 @@ void main() {
     await _stop(tester, c);
   });
 
-  testWidgets('No feature is reported as unimplemented by the native layer', (tester) async {
+  testWidgets('No feature is reported as unimplemented by the native layer', (
+    tester,
+  ) async {
     final c = await _startSession(tester);
     // Each of these throws MissingPluginException if the native handler is absent.
     final probes = <String, Future<Object?> Function()>{

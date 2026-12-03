@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.5.1] - 2026-12-03
+
+> Patch release: clean static analysis on current Flutter (restores full pub.dev
+> analysis points).
+
+### Fixed
+- **Deprecated `package:flutter/material.dart` imports removed from the
+  package.** `AugenView` (mobile, web and stub implementations) now imports
+  only `package:flutter/widgets.dart`, so Augen no longer depends on Material
+  at all. Flutter 3.47+ deprecated `material.dart` in favour of `material_ui`.
+- **Lint:** added braces to two single-statement `if` throws in
+  `AugenController` (`curly_braces_in_flow_control_structures`).
+- **Formatting:** the whole package, tests and examples now pass `dart format`.
+
+### Changed
+- **Example apps** (`example/`, `example/web_marker_ar/`) import
+  `package:material_ui/material_ui.dart` instead of the deprecated
+  `material.dart`.
+
+### Docs
+- README (EN/ES): note on Material independence and `material_ui`.
+
 ## [1.5.0] - 2026-10-01
 
 > Minor release: **every Augen feature is now implemented natively on iOS.**

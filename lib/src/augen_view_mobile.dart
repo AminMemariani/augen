@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'augen_controller.dart';
@@ -77,7 +77,7 @@ class _AugenViewState extends State<AugenView> {
     return Center(
       child: Text(
         'AR is not supported on ${defaultTargetPlatform.name}',
-        style: const TextStyle(color: Colors.red, fontSize: 18),
+        style: const TextStyle(color: Color(0xFFF44336), fontSize: 18),
       ),
     );
   }

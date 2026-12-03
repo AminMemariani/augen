@@ -39,7 +39,8 @@ class ARSessionConfig {
       markerTracking: map['markerTracking'] as bool? ?? false,
       markerDetectionOptions: map['markerDetectionOptions'] != null
           ? ARMarkerDetectionOptions.fromMap(
-              map['markerDetectionOptions'] as Map)
+              map['markerDetectionOptions'] as Map,
+            )
           : null,
     );
   }
@@ -76,11 +77,11 @@ class ARSessionConfig {
 
   @override
   int get hashCode => Object.hash(
-        planeDetection,
-        lightEstimation,
-        depthData,
-        autoFocus,
-        markerTracking,
-        markerDetectionOptions,
-      );
+    planeDetection,
+    lightEstimation,
+    depthData,
+    autoFocus,
+    markerTracking,
+    markerDetectionOptions,
+  );
 }

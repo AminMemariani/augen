@@ -140,24 +140,32 @@ class WebCameraService {
       final errorName = _getErrorName(e);
       switch (errorName) {
         case 'NotAllowedError':
-          _errorController.add('[web_camera_permission_denied] Camera permission denied by user.');
+          _errorController.add(
+            '[web_camera_permission_denied] Camera permission denied by user.',
+          );
           throw UnsupportedError(
             '[web_camera_permission_denied] Camera permission was denied. '
             'Please allow camera access to use AR features.',
           );
         case 'NotFoundError':
-          _errorController.add('[web_camera_unavailable] No camera device found.');
+          _errorController.add(
+            '[web_camera_unavailable] No camera device found.',
+          );
           throw UnsupportedError(
             '[web_camera_unavailable] No camera device found on this device.',
           );
         case 'OverconstrainedError':
-          _errorController.add('[web_camera_overconstrained] Camera constraints cannot be satisfied.');
+          _errorController.add(
+            '[web_camera_overconstrained] Camera constraints cannot be satisfied.',
+          );
           throw UnsupportedError(
             '[web_camera_overconstrained] The requested camera constraints '
             'cannot be satisfied by any available device.',
           );
         case 'SecurityError':
-          _errorController.add('[web_camera_unavailable] Camera blocked by security policy.');
+          _errorController.add(
+            '[web_camera_unavailable] Camera blocked by security policy.',
+          );
           throw UnsupportedError(
             '[web_camera_unavailable] Camera access blocked by browser security policy. '
             'Ensure HTTPS is used.',
@@ -165,7 +173,9 @@ class WebCameraService {
         default:
           _errorController.add('Camera error: $e');
           // Remove the detached video element since startup failed.
-          try { video.remove(); } catch (_) {}
+          try {
+            video.remove();
+          } catch (_) {}
           rethrow;
       }
     }

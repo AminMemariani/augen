@@ -16,7 +16,9 @@ class WebAssetLoader {
   /// Uses a static completer to prevent duplicate loads (race condition guard).
   /// If the bridge is already available on window (e.g. loaded via index.html),
   /// this is a no-op.
-  Future<void> loadBridgeScript({String path = 'assets/packages/augen/web/augen_web_ar.js'}) async {
+  Future<void> loadBridgeScript({
+    String path = 'assets/packages/augen/web/augen_web_ar.js',
+  }) async {
     if (_bridgeLoaded) return;
 
     // Check if already loaded globally (e.g. via <script> in index.html)
@@ -37,7 +39,8 @@ class WebAssetLoader {
 
     _bridgeLoadCompleter = Completer<void>();
 
-    final script = web.document.createElement('script') as web.HTMLScriptElement;
+    final script =
+        web.document.createElement('script') as web.HTMLScriptElement;
     script.src = path;
     script.type = 'text/javascript';
 
@@ -46,7 +49,9 @@ class WebAssetLoader {
       _bridgeLoadCompleter!.complete();
     }.toJS;
     script.onerror = (web.Event event) {
-      _bridgeLoadCompleter!.completeError(StateError('Failed to load bridge script: $path'));
+      _bridgeLoadCompleter!.completeError(
+        StateError('Failed to load bridge script: $path'),
+      );
       _bridgeLoadCompleter = null;
     }.toJS;
 
@@ -74,7 +79,9 @@ class WebAssetLoader {
 
     final response = await web.window.fetch(path.toJS).toDart;
     if (!response.ok) {
-      throw StateError('Failed to load pattern file: $path (${response.status})');
+      throw StateError(
+        'Failed to load pattern file: $path (${response.status})',
+      );
     }
     final text = await response.text().toDart;
     return text.toDart;

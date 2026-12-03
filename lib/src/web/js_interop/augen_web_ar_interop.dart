@@ -15,7 +15,9 @@ extension type MarkerDetectorJS._(JSObject _) implements JSObject {
   external void removeMarkerTarget(JSString targetId);
   external void setEnabled(JSBoolean enabled);
   external JSPromise<JSArray<JSObject>> processFrame(
-      JSObject videoElement, JSNumber timestamp);
+    JSObject videoElement,
+    JSNumber timestamp,
+  );
   external void dispose();
 }
 
@@ -42,7 +44,10 @@ extension type RendererJS._(JSObject _) implements JSObject {
   external void attachNodeToMarker(JSString nodeId, JSString markerId);
   external void detachNodeFromMarker(JSString nodeId);
   external void updateMarkerTransform(
-      JSString markerId, JSFloat64Array transform, JSBoolean visible);
+    JSString markerId,
+    JSFloat64Array transform,
+    JSBoolean visible,
+  );
   external void render();
   external void dispose();
   external JSObject get domElement;

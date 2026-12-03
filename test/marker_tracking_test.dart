@@ -34,10 +34,7 @@ void main() {
         arucoId: 5,
         arucoDictionary: ARArucoDictionary.dict4x4_50,
       );
-      expect(
-        () => controller.addMarkerTarget(target),
-        throwsUnsupportedError,
-      );
+      expect(() => controller.addMarkerTarget(target), throwsUnsupportedError);
     });
 
     test('removeMarkerTarget throws UnsupportedError on mobile', () {
@@ -48,10 +45,7 @@ void main() {
     });
 
     test('getMarkerTargets throws UnsupportedError on mobile', () {
-      expect(
-        () => controller.getMarkerTargets(),
-        throwsUnsupportedError,
-      );
+      expect(() => controller.getMarkerTargets(), throwsUnsupportedError);
     });
 
     test('setMarkerTrackingEnabled throws UnsupportedError on mobile', () {
@@ -69,10 +63,7 @@ void main() {
     });
 
     test('getTrackedMarkers throws UnsupportedError on mobile', () {
-      expect(
-        () => controller.getTrackedMarkers(),
-        throwsUnsupportedError,
-      );
+      expect(() => controller.getTrackedMarkers(), throwsUnsupportedError);
     });
 
     test('setMarkerDetectionOptions throws UnsupportedError on mobile', () {

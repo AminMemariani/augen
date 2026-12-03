@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'augen_controller.dart';
 import 'models/ar_session_config.dart';
 
@@ -26,7 +26,7 @@ class _AugenViewState extends State<AugenView> {
     return const Center(
       child: Text(
         'AR is not supported on this platform',
-        style: TextStyle(color: Colors.red, fontSize: 18),
+        style: TextStyle(color: Color(0xFFF44336), fontSize: 18),
       ),
     );
   }

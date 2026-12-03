@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:augen/augen.dart' hide AnimationStatus;
 
 void main() {
@@ -194,9 +194,7 @@ class _MarkerARScreenState extends State<MarkerARScreen> {
     try {
       await _controller!.setMarkerTrackingEnabled(newState);
       setState(() => _trackingEnabled = newState);
-      _showSnackBar(
-        newState ? '▶️ Tracking enabled' : '⏸️ Tracking paused',
-      );
+      _showSnackBar(newState ? '▶️ Tracking enabled' : '⏸️ Tracking paused');
     } catch (e) {
       _showSnackBar('Failed to toggle tracking: $e');
     }
@@ -289,14 +287,10 @@ class _MarkerARScreenState extends State<MarkerARScreen> {
                         '${(_confidence * 100).toStringAsFixed(1)}%',
                       ),
                       _debugRow('⚡ FPS', '$_fps'),
-                      if (_markerId != null)
-                        _debugRow('🏷️ ID', _markerId!),
+                      if (_markerId != null) _debugRow('🏷️ ID', _markerId!),
                       if (_markerType != null)
                         _debugRow('📐 Type', _markerType!),
-                      _debugRow(
-                        '▶️ Tracking',
-                        _trackingEnabled ? 'ON' : 'OFF',
-                      ),
+                      _debugRow('▶️ Tracking', _trackingEnabled ? 'ON' : 'OFF'),
                       if (_error != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 4),
@@ -352,7 +346,9 @@ class _MarkerARScreenState extends State<MarkerARScreen> {
             heroTag: 'debug',
             onPressed: () => setState(() => _showDebug = !_showDebug),
             tooltip: 'Toggle debug overlay',
-            child: Icon(_showDebug ? Icons.bug_report : Icons.bug_report_outlined),
+            child: Icon(
+              _showDebug ? Icons.bug_report : Icons.bug_report_outlined,
+            ),
           ),
           const SizedBox(height: 8),
           if (_initialized)
@@ -360,9 +356,7 @@ class _MarkerARScreenState extends State<MarkerARScreen> {
               heroTag: 'tracking',
               onPressed: _toggleTracking,
               tooltip: _trackingEnabled ? 'Pause tracking' : 'Resume tracking',
-              child: Icon(
-                _trackingEnabled ? Icons.pause : Icons.play_arrow,
-              ),
+              child: Icon(_trackingEnabled ? Icons.pause : Icons.play_arrow),
             ),
         ],
       ),

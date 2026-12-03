@@ -20,11 +20,13 @@ class WebSceneRenderer {
     int? height,
   }) async {
     try {
-      final options = <String, dynamic>{
-        'width': width ?? container.clientWidth,
-        'height': height ?? container.clientHeight,
-        'alpha': true,
-      }.jsify() as JSObject;
+      final options =
+          <String, dynamic>{
+                'width': width ?? container.clientWidth,
+                'height': height ?? container.clientHeight,
+                'alpha': true,
+              }.jsify()
+              as JSObject;
 
       final result = await augenWebAR.createRenderer(options).toDart;
       _renderer = result as RendererJS;
@@ -69,7 +71,10 @@ class WebSceneRenderer {
   }
 
   void updateMarkerTransform(
-      String markerId, List<double> transform, bool visible) {
+    String markerId,
+    List<double> transform,
+    bool visible,
+  ) {
     if (_renderer == null) return;
     // W7: Fill pre-allocated Float64List, pass typed-array as JSFloat64Array
     // to avoid per-call JSArray allocation and per-element JSNumber boxing.
@@ -81,7 +86,10 @@ class WebSceneRenderer {
       _transformBuffer[i] = 0;
     }
     _renderer!.updateMarkerTransform(
-        markerId.toJS, _transformBuffer.toJS, visible.toJS);
+      markerId.toJS,
+      _transformBuffer.toJS,
+      visible.toJS,
+    );
   }
 
   void render() {

@@ -56,18 +56,60 @@ void main() {
     });
 
     test('isTracked returns true only for tracked state', () {
-      expect(createMarker(state: ARMarkerTrackingState.tracked).isTracked, true);
-      expect(createMarker(state: ARMarkerTrackingState.notTracked).isTracked, false);
-      expect(createMarker(state: ARMarkerTrackingState.paused).isTracked, false);
-      expect(createMarker(state: ARMarkerTrackingState.failed).isTracked, false);
+      expect(
+        createMarker(state: ARMarkerTrackingState.tracked).isTracked,
+        true,
+      );
+      expect(
+        createMarker(state: ARMarkerTrackingState.notTracked).isTracked,
+        false,
+      );
+      expect(
+        createMarker(state: ARMarkerTrackingState.paused).isTracked,
+        false,
+      );
+      expect(
+        createMarker(state: ARMarkerTrackingState.failed).isTracked,
+        false,
+      );
     });
 
     test('isReliable requires tracked AND confidence > 0.7', () {
-      expect(createMarker(state: ARMarkerTrackingState.tracked, confidence: 0.9).isReliable, true);
-      expect(createMarker(state: ARMarkerTrackingState.tracked, confidence: 0.71).isReliable, true);
-      expect(createMarker(state: ARMarkerTrackingState.tracked, confidence: 0.7).isReliable, false);
-      expect(createMarker(state: ARMarkerTrackingState.tracked, confidence: 0.5).isReliable, false);
-      expect(createMarker(state: ARMarkerTrackingState.notTracked, confidence: 0.9).isReliable, false);
+      expect(
+        createMarker(
+          state: ARMarkerTrackingState.tracked,
+          confidence: 0.9,
+        ).isReliable,
+        true,
+      );
+      expect(
+        createMarker(
+          state: ARMarkerTrackingState.tracked,
+          confidence: 0.71,
+        ).isReliable,
+        true,
+      );
+      expect(
+        createMarker(
+          state: ARMarkerTrackingState.tracked,
+          confidence: 0.7,
+        ).isReliable,
+        false,
+      );
+      expect(
+        createMarker(
+          state: ARMarkerTrackingState.tracked,
+          confidence: 0.5,
+        ).isReliable,
+        false,
+      );
+      expect(
+        createMarker(
+          state: ARMarkerTrackingState.notTracked,
+          confidence: 0.9,
+        ).isReliable,
+        false,
+      );
     });
 
     test('toMap produces correct map', () {

@@ -34,13 +34,9 @@ class ARMarkerDetectionOptions {
           (map['confidenceThreshold'] as num?)?.toDouble() ?? 0.6,
       debug: map['debug'] as bool? ?? false,
       smoothingEnabled: map['smoothingEnabled'] as bool? ?? true,
-      positionSmoothing:
-          (map['positionSmoothing'] as num?)?.toDouble() ?? 0.6,
-      rotationSmoothing:
-          (map['rotationSmoothing'] as num?)?.toDouble() ?? 0.6,
-      lostTimeout: Duration(
-        milliseconds: map['lostTimeoutMs'] as int? ?? 500,
-      ),
+      positionSmoothing: (map['positionSmoothing'] as num?)?.toDouble() ?? 0.6,
+      rotationSmoothing: (map['rotationSmoothing'] as num?)?.toDouble() ?? 0.6,
+      lostTimeout: Duration(milliseconds: map['lostTimeoutMs'] as int? ?? 500),
       hideContentWhenLost: map['hideContentWhenLost'] as bool? ?? true,
     );
   }

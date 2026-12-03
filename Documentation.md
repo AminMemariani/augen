@@ -220,7 +220,7 @@ Open `pubspec.yaml` and add Augen:
 dependencies:
   flutter:
     sdk: flutter
-  augen: ^1.5.0
+  augen: ^1.5.1
 ```
 
 Then run:

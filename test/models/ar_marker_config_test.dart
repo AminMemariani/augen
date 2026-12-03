@@ -111,10 +111,7 @@ void main() {
 
     test('copyWith', () {
       const original = ARMarkerDetectionOptions();
-      final modified = original.copyWith(
-        maxDetectionFps: 30,
-        debug: true,
-      );
+      final modified = original.copyWith(maxDetectionFps: 30, debug: true);
       expect(modified.maxDetectionFps, 30);
       expect(modified.debug, true);
       expect(modified.processingWidth, 640); // unchanged

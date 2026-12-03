@@ -8,10 +8,7 @@ class Vector2 {
   factory Vector2.zero() => const Vector2(0, 0);
 
   factory Vector2.fromMap(Map<dynamic, dynamic> map) {
-    return Vector2(
-      (map['x'] as num).toDouble(),
-      (map['y'] as num).toDouble(),
-    );
+    return Vector2((map['x'] as num).toDouble(), (map['y'] as num).toDouble());
   }
 
   Map<String, dynamic> toMap() {

@@ -50,11 +50,13 @@ void main() {
           });
     }
 
-    test('isCloudAnchorsSupported returns false on MissingPluginException',
-        () async {
-      mockMissingPlugin();
-      expect(await controller.isCloudAnchorsSupported(), isFalse);
-    });
+    test(
+      'isCloudAnchorsSupported returns false on MissingPluginException',
+      () async {
+        mockMissingPlugin();
+        expect(await controller.isCloudAnchorsSupported(), isFalse);
+      },
+    );
 
     test(
       'isEnvironmentalProbesSupported returns false on MissingPluginException',
@@ -64,80 +66,96 @@ void main() {
       },
     );
 
-    test('isPhysicsSupported returns false on MissingPluginException',
-        () async {
-      mockMissingPlugin();
-      expect(await controller.isPhysicsSupported(), isFalse);
-    });
+    test(
+      'isPhysicsSupported returns false on MissingPluginException',
+      () async {
+        mockMissingPlugin();
+        expect(await controller.isPhysicsSupported(), isFalse);
+      },
+    );
 
-    test('isOcclusionSupported returns false on MissingPluginException',
-        () async {
-      mockMissingPlugin();
-      expect(await controller.isOcclusionSupported(), isFalse);
-    });
+    test(
+      'isOcclusionSupported returns false on MissingPluginException',
+      () async {
+        mockMissingPlugin();
+        expect(await controller.isOcclusionSupported(), isFalse);
+      },
+    );
 
-    test('isLightingSupported returns false on MissingPluginException',
-        () async {
-      mockMissingPlugin();
-      expect(await controller.isLightingSupported(), isFalse);
-    });
+    test(
+      'isLightingSupported returns false on MissingPluginException',
+      () async {
+        mockMissingPlugin();
+        expect(await controller.isLightingSupported(), isFalse);
+      },
+    );
 
-    test('isMultiUserSupported returns false on MissingPluginException',
-        () async {
-      mockMissingPlugin();
-      expect(await controller.isMultiUserSupported(), isFalse);
-    });
+    test(
+      'isMultiUserSupported returns false on MissingPluginException',
+      () async {
+        mockMissingPlugin();
+        expect(await controller.isMultiUserSupported(), isFalse);
+      },
+    );
 
     test('isARSupported returns false on MissingPluginException', () async {
       mockMissingPlugin();
       expect(await controller.isARSupported(), isFalse);
     });
 
-    test('isFaceTrackingEnabled returns false on MissingPluginException',
-        () async {
-      mockMissingPlugin();
-      expect(await controller.isFaceTrackingEnabled(), isFalse);
-    });
+    test(
+      'isFaceTrackingEnabled returns false on MissingPluginException',
+      () async {
+        mockMissingPlugin();
+        expect(await controller.isFaceTrackingEnabled(), isFalse);
+      },
+    );
 
-    test('isImageTrackingEnabled returns false on MissingPluginException',
-        () async {
-      mockMissingPlugin();
-      expect(await controller.isImageTrackingEnabled(), isFalse);
-    });
+    test(
+      'isImageTrackingEnabled returns false on MissingPluginException',
+      () async {
+        mockMissingPlugin();
+        expect(await controller.isImageTrackingEnabled(), isFalse);
+      },
+    );
 
-    test('support checks survive PlatformException across all 7 checks',
-        () async {
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel, (call) async {
-            throw PlatformException(code: 'NATIVE_BOOM', message: 'kaboom');
-          });
-      expect(await controller.isARSupported(), isFalse);
-      expect(await controller.isCloudAnchorsSupported(), isFalse);
-      expect(await controller.isOcclusionSupported(), isFalse);
-      expect(await controller.isPhysicsSupported(), isFalse);
-      expect(await controller.isMultiUserSupported(), isFalse);
-      expect(await controller.isLightingSupported(), isFalse);
-      expect(await controller.isEnvironmentalProbesSupported(), isFalse);
-      expect(await controller.isImageTrackingEnabled(), isFalse);
-      expect(await controller.isFaceTrackingEnabled(), isFalse);
-    });
+    test(
+      'support checks survive PlatformException across all 7 checks',
+      () async {
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, (call) async {
+              throw PlatformException(code: 'NATIVE_BOOM', message: 'kaboom');
+            });
+        expect(await controller.isARSupported(), isFalse);
+        expect(await controller.isCloudAnchorsSupported(), isFalse);
+        expect(await controller.isOcclusionSupported(), isFalse);
+        expect(await controller.isPhysicsSupported(), isFalse);
+        expect(await controller.isMultiUserSupported(), isFalse);
+        expect(await controller.isLightingSupported(), isFalse);
+        expect(await controller.isEnvironmentalProbesSupported(), isFalse);
+        expect(await controller.isImageTrackingEnabled(), isFalse);
+        expect(await controller.isFaceTrackingEnabled(), isFalse);
+      },
+    );
 
-    test('support checks survive UnsupportedError across all 7 checks',
-        () async {
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel, (call) async {
-            throw UnsupportedError('not on this platform');
-          });
-      expect(await controller.isARSupported(), isFalse);
-      expect(await controller.isCloudAnchorsSupported(), isFalse);
-      expect(await controller.isOcclusionSupported(), isFalse);
-      expect(await controller.isPhysicsSupported(), isFalse);
-      expect(await controller.isMultiUserSupported(), isFalse);
-      expect(await controller.isLightingSupported(), isFalse);
-      expect(await controller.isEnvironmentalProbesSupported(), isFalse);
-      expect(await controller.isImageTrackingEnabled(), isFalse);
-      expect(await controller.isFaceTrackingEnabled(), isFalse);
-    });
+    test(
+      'support checks survive UnsupportedError across all 7 checks',
+      () async {
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, (call) async {
+              throw UnsupportedError('not on this platform');
+            });
+        expect(await controller.isARSupported(), isFalse);
+        expect(await controller.isCloudAnchorsSupported(), isFalse);
+        expect(await controller.isOcclusionSupported(), isFalse);
+        expect(await controller.isPhysicsSupported(), isFalse);
+        expect(await controller.isMultiUserSupported(), isFalse);
+        expect(await controller.isLightingSupported(), isFalse);
+        expect(await controller.isEnvironmentalProbesSupported(), isFalse);
+        expect(await controller.isImageTrackingEnabled(), isFalse);
+        expect(await controller.isFaceTrackingEnabled(), isFalse);
+      },
+    );
 
     test('support checks pass through real boolean values', () async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -160,24 +178,28 @@ void main() {
   });
 
   group('Feature toggles tolerate disposal and missing implementations', () {
-    test('setImageTrackingEnabled returns false on disposed controller',
-        () async {
-      final controller = AugenController(901);
-      controller.dispose();
+    test(
+      'setImageTrackingEnabled returns false on disposed controller',
+      () async {
+        final controller = AugenController(901);
+        controller.dispose();
 
-      // Must not throw — user-facing UI toggle.
-      expect(await controller.setImageTrackingEnabled(true), isFalse);
-      expect(await controller.setImageTrackingEnabled(false), isFalse);
-    });
+        // Must not throw — user-facing UI toggle.
+        expect(await controller.setImageTrackingEnabled(true), isFalse);
+        expect(await controller.setImageTrackingEnabled(false), isFalse);
+      },
+    );
 
-    test('setFaceTrackingEnabled returns false on disposed controller',
-        () async {
-      final controller = AugenController(902);
-      controller.dispose();
+    test(
+      'setFaceTrackingEnabled returns false on disposed controller',
+      () async {
+        final controller = AugenController(902);
+        controller.dispose();
 
-      expect(await controller.setFaceTrackingEnabled(true), isFalse);
-      expect(await controller.setFaceTrackingEnabled(false), isFalse);
-    });
+        expect(await controller.setFaceTrackingEnabled(true), isFalse);
+        expect(await controller.setFaceTrackingEnabled(false), isFalse);
+      },
+    );
 
     test(
       'toggles surface errors via errorStream on MissingPluginException',
@@ -217,7 +239,10 @@ void main() {
         final channel = MethodChannel('augen_907');
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(channel, (call) async {
-              throw PlatformException(code: 'BOOM', message: 'native explosion');
+              throw PlatformException(
+                code: 'BOOM',
+                message: 'native explosion',
+              );
             });
 
         final errors = <String>[];
@@ -267,28 +292,25 @@ void main() {
       },
     );
 
-    test(
-      'toggles return true on successful native call',
-      () async {
-        final controller = AugenController(904);
-        final channel = MethodChannel('augen_904');
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(channel, (call) async {
-              if (call.method == 'setImageTrackingEnabled' ||
-                  call.method == 'setFaceTrackingEnabled') {
-                return null;
-              }
+    test('toggles return true on successful native call', () async {
+      final controller = AugenController(904);
+      final channel = MethodChannel('augen_904');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            if (call.method == 'setImageTrackingEnabled' ||
+                call.method == 'setFaceTrackingEnabled') {
               return null;
-            });
+            }
+            return null;
+          });
 
-        expect(await controller.setImageTrackingEnabled(true), isTrue);
-        expect(await controller.setFaceTrackingEnabled(false), isTrue);
+      expect(await controller.setImageTrackingEnabled(true), isTrue);
+      expect(await controller.setFaceTrackingEnabled(false), isTrue);
 
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(channel, null);
-        controller.dispose();
-      },
-    );
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+      controller.dispose();
+    });
   });
 
   group('isDisposed getter', () {

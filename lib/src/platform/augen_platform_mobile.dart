@@ -6,8 +6,7 @@ import 'augen_platform_backend.dart';
 class AugenPlatformMobile extends AugenPlatformBackend {
   final MethodChannel _channel;
 
-  AugenPlatformMobile(int viewId)
-      : _channel = MethodChannel('augen_$viewId') {
+  AugenPlatformMobile(int viewId) : _channel = MethodChannel('augen_$viewId') {
     _channel.setMethodCallHandler(_handleMethodCall);
   }
 
@@ -75,17 +74,14 @@ class AugenPlatformMobile extends AugenPlatformBackend {
       'x': x,
       'y': y,
     });
-    return result
-            ?.map((e) => Map<String, dynamic>.from(e as Map))
-            .toList() ??
+    return result?.map((e) => Map<String, dynamic>.from(e as Map)).toList() ??
         [];
   }
 
   // ===== Anchors =====
 
   @override
-  Future<Map<String, dynamic>?> addAnchor(
-      Map<String, dynamic> position) async {
+  Future<Map<String, dynamic>?> addAnchor(Map<String, dynamic> position) async {
     final result = await _channel.invokeMethod<Map>('addAnchor', position);
     return result != null ? Map<String, dynamic>.from(result) : null;
   }
@@ -110,31 +106,27 @@ class AugenPlatformMobile extends AugenPlatformBackend {
   @override
   Future<List<Map<String, dynamic>>> getImageTargets() async {
     final result = await _channel.invokeMethod<List>('getImageTargets');
-    return result
-            ?.map((e) => Map<String, dynamic>.from(e as Map))
-            .toList() ??
+    return result?.map((e) => Map<String, dynamic>.from(e as Map)).toList() ??
         [];
   }
 
   @override
   Future<List<Map<String, dynamic>>> getTrackedImages() async {
     final result = await _channel.invokeMethod<List>('getTrackedImages');
-    return result
-            ?.map((e) => Map<String, dynamic>.from(e as Map))
-            .toList() ??
+    return result?.map((e) => Map<String, dynamic>.from(e as Map)).toList() ??
         [];
   }
 
   @override
   Future<void> setImageTrackingEnabled(bool enabled) async {
-    await _channel
-        .invokeMethod('setImageTrackingEnabled', {'enabled': enabled});
+    await _channel.invokeMethod('setImageTrackingEnabled', {
+      'enabled': enabled,
+    });
   }
 
   @override
   Future<bool> isImageTrackingEnabled() async {
-    final result =
-        await _channel.invokeMethod<bool>('isImageTrackingEnabled');
+    final result = await _channel.invokeMethod<bool>('isImageTrackingEnabled');
     return result ?? false;
   }
 
@@ -145,8 +137,9 @@ class AugenPlatformMobile extends AugenPlatformBackend {
 
   @override
   Future<void> removeNodeFromTrackedImage(String nodeId) async {
-    await _channel
-        .invokeMethod('removeNodeFromTrackedImage', {'nodeId': nodeId});
+    await _channel.invokeMethod('removeNodeFromTrackedImage', {
+      'nodeId': nodeId,
+    });
   }
 
   // ===== Marker tracking (unsupported on mobile) =====
@@ -226,10 +219,9 @@ class AugenPlatformMobile extends AugenPlatformBackend {
 
   @override
   Future<List<String>> getAvailableAnimations(String nodeId) async {
-    final result = await _channel.invokeMethod<List>(
-      'getAvailableAnimations',
-      {'nodeId': nodeId},
-    );
+    final result = await _channel.invokeMethod<List>('getAvailableAnimations', {
+      'nodeId': nodeId,
+    });
     return result?.cast<String>() ?? [];
   }
 
@@ -271,14 +263,12 @@ class AugenPlatformMobile extends AugenPlatformBackend {
   }
 
   @override
-  Future<void> updateStateMachineParameters(
-      Map<String, dynamic> args) async {
+  Future<void> updateStateMachineParameters(Map<String, dynamic> args) async {
     await _channel.invokeMethod('updateStateMachineParameters', args);
   }
 
   @override
-  Future<void> triggerStateMachineTransition(
-      Map<String, dynamic> args) async {
+  Future<void> triggerStateMachineTransition(Map<String, dynamic> args) async {
     await _channel.invokeMethod('triggerStateMachineTransition', args);
   }
 
@@ -303,14 +293,11 @@ class AugenPlatformMobile extends AugenPlatformBackend {
   }
 
   @override
-  Future<List<Map<String, dynamic>>> getAnimationLayers(
-      String nodeId) async {
+  Future<List<Map<String, dynamic>>> getAnimationLayers(String nodeId) async {
     final result = await _channel.invokeMethod<List>('getAnimationLayers', {
       'nodeId': nodeId,
     });
-    return result
-            ?.map((e) => Map<String, dynamic>.from(e as Map))
-            .toList() ??
+    return result?.map((e) => Map<String, dynamic>.from(e as Map)).toList() ??
         [];
   }
 
@@ -336,23 +323,19 @@ class AugenPlatformMobile extends AugenPlatformBackend {
 
   @override
   Future<void> setFaceTrackingEnabled(bool enabled) async {
-    await _channel
-        .invokeMethod('setFaceTrackingEnabled', {'enabled': enabled});
+    await _channel.invokeMethod('setFaceTrackingEnabled', {'enabled': enabled});
   }
 
   @override
   Future<bool> isFaceTrackingEnabled() async {
-    final result =
-        await _channel.invokeMethod<bool>('isFaceTrackingEnabled');
+    final result = await _channel.invokeMethod<bool>('isFaceTrackingEnabled');
     return result ?? false;
   }
 
   @override
   Future<List<Map<String, dynamic>>> getTrackedFaces() async {
     final result = await _channel.invokeMethod<List>('getTrackedFaces');
-    return result
-            ?.map((e) => Map<String, dynamic>.from(e as Map))
-            .toList() ??
+    return result?.map((e) => Map<String, dynamic>.from(e as Map)).toList() ??
         [];
   }
 
@@ -371,9 +354,7 @@ class AugenPlatformMobile extends AugenPlatformBackend {
     final result = await _channel.invokeMethod<List>('getFaceLandmarks', {
       'faceId': faceId,
     });
-    return result
-            ?.map((e) => Map<String, dynamic>.from(e as Map))
-            .toList() ??
+    return result?.map((e) => Map<String, dynamic>.from(e as Map)).toList() ??
         [];
   }
 
@@ -403,14 +384,11 @@ class AugenPlatformMobile extends AugenPlatformBackend {
   Future<List<Map<String, dynamic>>> getCloudAnchors() async {
     final result = await _channel.invokeMethod('getCloudAnchors');
     final anchorsData = result as List;
-    return anchorsData
-        .map((e) => Map<String, dynamic>.from(e as Map))
-        .toList();
+    return anchorsData.map((e) => Map<String, dynamic>.from(e as Map)).toList();
   }
 
   @override
-  Future<Map<String, dynamic>?> getCloudAnchor(
-      String cloudAnchorId) async {
+  Future<Map<String, dynamic>?> getCloudAnchor(String cloudAnchorId) async {
     final result = await _channel.invokeMethod('getCloudAnchor', {
       'cloudAnchorId': cloudAnchorId,
     });
@@ -460,8 +438,7 @@ class AugenPlatformMobile extends AugenPlatformBackend {
 
   @override
   Future<void> setOcclusionEnabled(bool enabled) async {
-    await _channel
-        .invokeMethod('setOcclusionEnabled', {'enabled': enabled});
+    await _channel.invokeMethod('setOcclusionEnabled', {'enabled': enabled});
   }
 
   @override
@@ -513,8 +490,7 @@ class AugenPlatformMobile extends AugenPlatformBackend {
 
   @override
   Future<void> setPhysicsEnabled(bool enabled) async {
-    await _channel
-        .invokeMethod('setPhysicsEnabled', {'enabled': enabled});
+    await _channel.invokeMethod('setPhysicsEnabled', {'enabled': enabled});
   }
 
   @override
@@ -577,8 +553,7 @@ class AugenPlatformMobile extends AugenPlatformBackend {
 
   @override
   Future<String> addPhysicsConstraint(Map<String, dynamic> args) async {
-    final result =
-        await _channel.invokeMethod('createPhysicsConstraint', args);
+    final result = await _channel.invokeMethod('createPhysicsConstraint', args);
     return result as String? ?? '';
   }
 
@@ -597,12 +572,9 @@ class AugenPlatformMobile extends AugenPlatformBackend {
   }
 
   @override
-  Future<List<Map<String, dynamic>>> raycast(
-      Map<String, dynamic> args) async {
+  Future<List<Map<String, dynamic>>> raycast(Map<String, dynamic> args) async {
     final result = await _channel.invokeMethod<List>('raycast', args);
-    return result
-            ?.map((e) => Map<String, dynamic>.from(e as Map))
-            .toList() ??
+    return result?.map((e) => Map<String, dynamic>.from(e as Map)).toList() ??
         [];
   }
 
@@ -614,7 +586,11 @@ class AugenPlatformMobile extends AugenPlatformBackend {
   }
 
   @override
-  Future<void> joinMultiUserSession(String sessionId, {String? displayName, String? password}) async {
+  Future<void> joinMultiUserSession(
+    String sessionId, {
+    String? displayName,
+    String? password,
+  }) async {
     await _channel.invokeMethod('joinMultiUserSession', {
       'sessionId': sessionId,
       if (displayName != null) 'displayName': displayName,
@@ -636,8 +612,7 @@ class AugenPlatformMobile extends AugenPlatformBackend {
 
   @override
   Future<List<Map<String, dynamic>>> getMultiUserParticipants() async {
-    final result =
-        await _channel.invokeMethod('getMultiUserParticipants');
+    final result = await _channel.invokeMethod('getMultiUserParticipants');
     final data = result as List;
     return data.map((e) => Map<String, dynamic>.from(e as Map)).toList();
   }
@@ -673,8 +648,7 @@ class AugenPlatformMobile extends AugenPlatformBackend {
 
   @override
   Future<void> setLightingEnabled(bool enabled) async {
-    await _channel
-        .invokeMethod('setLightingEnabled', {'enabled': enabled});
+    await _channel.invokeMethod('setLightingEnabled', {'enabled': enabled});
   }
 
   @override
@@ -755,35 +729,32 @@ class AugenPlatformMobile extends AugenPlatformBackend {
 
   @override
   Future<void> setEnvironmentalProbesEnabled(bool enabled) async {
-    await _channel.invokeMethod(
-        'setEnvironmentalProbesEnabled', {'enabled': enabled});
+    await _channel.invokeMethod('setEnvironmentalProbesEnabled', {
+      'enabled': enabled,
+    });
   }
 
   @override
   Future<bool> isEnvironmentalProbesEnabled() async {
-    final result =
-        await _channel.invokeMethod('isEnvironmentalProbesEnabled');
+    final result = await _channel.invokeMethod('isEnvironmentalProbesEnabled');
     return result as bool;
   }
 
   @override
-  Future<void> setEnvironmentalProbeConfig(
-      Map<String, dynamic> config) async {
+  Future<void> setEnvironmentalProbeConfig(Map<String, dynamic> config) async {
     await _channel.invokeMethod('setEnvironmentalProbeConfig', config);
   }
 
   @override
   Future<Map<String, dynamic>?> getEnvironmentalProbeConfig() async {
-    final result =
-        await _channel.invokeMethod('getEnvironmentalProbeConfig');
+    final result = await _channel.invokeMethod('getEnvironmentalProbeConfig');
     if (result == null) return null;
     return Map<String, dynamic>.from(result as Map);
   }
 
   @override
   Future<dynamic> addEnvironmentalProbe(Map<String, dynamic> args) async {
-    final result =
-        await _channel.invokeMethod('addEnvironmentalProbe', args);
+    final result = await _channel.invokeMethod('addEnvironmentalProbe', args);
     return result;
   }
 
@@ -807,8 +778,7 @@ class AugenPlatformMobile extends AugenPlatformBackend {
   }
 
   @override
-  Future<Map<String, dynamic>?> getEnvironmentalProbe(
-      String probeId) async {
+  Future<Map<String, dynamic>?> getEnvironmentalProbe(String probeId) async {
     final result = await _channel.invokeMethod('getEnvironmentalProbe', {
       'probeId': probeId,
     });

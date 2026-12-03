@@ -11,7 +11,7 @@
 //     boots and remains intact when the camera/detector cannot start.
 
 import 'package:augen/augen.dart' hide AnimationStatus;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:web_marker_ar_example/main.dart' as app;
@@ -46,18 +46,17 @@ void main() {
       expect(find.byType(AugenView), findsOneWidget);
     });
 
-    testWidgets(
-      'Camera/permission errors do not crash the widget tree',
-      (tester) async {
-        app.main();
-        await tester.pumpAndSettle(const Duration(seconds: 5));
+    testWidgets('Camera/permission errors do not crash the widget tree', (
+      tester,
+    ) async {
+      app.main();
+      await tester.pumpAndSettle(const Duration(seconds: 5));
 
-        // Even when initialization fails (headless browser, no permission),
-        // the app should remain mounted and responsive.
-        expect(find.byType(MaterialApp), findsOneWidget);
-        expect(find.byType(Scaffold), findsOneWidget);
-      },
-    );
+      // Even when initialization fails (headless browser, no permission),
+      // the app should remain mounted and responsive.
+      expect(find.byType(MaterialApp), findsOneWidget);
+      expect(find.byType(Scaffold), findsOneWidget);
+    });
 
     testWidgets('Debug FAB toggles the overlay', (tester) async {
       app.main();
@@ -81,29 +80,26 @@ void main() {
       expect(find.text('Augen Web Marker AR'), findsOneWidget);
     });
 
-    testWidgets(
-      'Tracking FAB tap is safe (when initialized)',
-      (tester) async {
-        app.main();
-        await tester.pumpAndSettle(const Duration(seconds: 3));
+    testWidgets('Tracking FAB tap is safe (when initialized)', (tester) async {
+      app.main();
+      await tester.pumpAndSettle(const Duration(seconds: 3));
 
-        // The tracking FAB only appears once initialization succeeded.
-        // It may not be present in a headless browser; in that case, this
-        // test simply verifies the app still renders correctly.
-        final pauseFab = find.byTooltip('Pause tracking');
-        final resumeFab = find.byTooltip('Resume tracking');
+      // The tracking FAB only appears once initialization succeeded.
+      // It may not be present in a headless browser; in that case, this
+      // test simply verifies the app still renders correctly.
+      final pauseFab = find.byTooltip('Pause tracking');
+      final resumeFab = find.byTooltip('Resume tracking');
 
-        if (pauseFab.evaluate().isNotEmpty) {
-          await tester.tap(pauseFab);
-          await tester.pumpAndSettle();
-        } else if (resumeFab.evaluate().isNotEmpty) {
-          await tester.tap(resumeFab);
-          await tester.pumpAndSettle();
-        }
+      if (pauseFab.evaluate().isNotEmpty) {
+        await tester.tap(pauseFab);
+        await tester.pumpAndSettle();
+      } else if (resumeFab.evaluate().isNotEmpty) {
+        await tester.tap(resumeFab);
+        await tester.pumpAndSettle();
+      }
 
-        expect(find.byType(Scaffold), findsOneWidget);
-      },
-    );
+      expect(find.byType(Scaffold), findsOneWidget);
+    });
   });
 
   group('Augen public API smoke test', () {

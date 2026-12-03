@@ -11,20 +11,19 @@ class AugenWebPlugin {
   static final Map<int, web.HTMLDivElement> viewRegistry = {};
 
   static void registerWith(Registrar registrar) {
-    ui_web.platformViewRegistry.registerViewFactory(
-      'augen_ar_view',
-      (int viewId) {
-        final container = web.document.createElement('div') as web.HTMLDivElement;
-        container.id = 'augen_ar_view_$viewId';
-        container.style.width = '100%';
-        container.style.height = '100%';
-        container.style.position = 'relative';
-        container.style.overflow = 'hidden';
-        container.style.backgroundColor = 'black';
-        container.style.setProperty('touch-action', 'none');
-        viewRegistry[viewId] = container;
-        return container;
-      },
-    );
+    ui_web.platformViewRegistry.registerViewFactory('augen_ar_view', (
+      int viewId,
+    ) {
+      final container = web.document.createElement('div') as web.HTMLDivElement;
+      container.id = 'augen_ar_view_$viewId';
+      container.style.width = '100%';
+      container.style.height = '100%';
+      container.style.position = 'relative';
+      container.style.overflow = 'hidden';
+      container.style.backgroundColor = 'black';
+      container.style.setProperty('touch-action', 'none');
+      viewRegistry[viewId] = container;
+      return container;
+    });
   }
 }

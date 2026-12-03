@@ -147,8 +147,7 @@ class ARMarkerTarget {
   }
 
   @override
-  String toString() =>
-      'ARMarkerTarget(id: $id, name: $name, type: $type)';
+  String toString() => 'ARMarkerTarget(id: $id, name: $name, type: $type)';
 
   @override
   bool operator ==(Object other) =>

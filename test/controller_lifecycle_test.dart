@@ -31,18 +31,12 @@ void main() {
       final anchorsDone = Completer<void>();
       final errorsDone = Completer<void>();
 
-      controller.planesStream.listen(
-        null,
-        onDone: () => planesDone.complete(),
-      );
+      controller.planesStream.listen(null, onDone: () => planesDone.complete());
       controller.anchorsStream.listen(
         null,
         onDone: () => anchorsDone.complete(),
       );
-      controller.errorStream.listen(
-        null,
-        onDone: () => errorsDone.complete(),
-      );
+      controller.errorStream.listen(null, onDone: () => errorsDone.complete());
 
       controller.dispose();
 
@@ -76,10 +70,7 @@ void main() {
         () => controller.addAnchor(Vector3.zero()),
         throwsA(isA<StateError>()),
       );
-      expect(
-        () => controller.removeAnchor('a'),
-        throwsA(isA<StateError>()),
-      );
+      expect(() => controller.removeAnchor('a'), throwsA(isA<StateError>()));
     });
 
     test(
@@ -129,45 +120,47 @@ void main() {
       expect(controller.isDisposed, isTrue);
     });
 
-    test('multiple controllers with different viewIds work independently',
-        () async {
-      final controller1 = AugenController(200);
-      final controller2 = AugenController(201);
-      final channel1 = MethodChannel('augen_200');
-      final channel2 = MethodChannel('augen_201');
+    test(
+      'multiple controllers with different viewIds work independently',
+      () async {
+        final controller1 = AugenController(200);
+        final controller2 = AugenController(201);
+        final channel1 = MethodChannel('augen_200');
+        final channel2 = MethodChannel('augen_201');
 
-      String? lastMethodOn1;
-      String? lastMethodOn2;
+        String? lastMethodOn1;
+        String? lastMethodOn2;
 
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel1, (MethodCall call) async {
-        lastMethodOn1 = call.method;
-        return null;
-      });
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel2, (MethodCall call) async {
-        lastMethodOn2 = call.method;
-        return null;
-      });
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel1, (MethodCall call) async {
+              lastMethodOn1 = call.method;
+              return null;
+            });
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel2, (MethodCall call) async {
+              lastMethodOn2 = call.method;
+              return null;
+            });
 
-      await controller1.pause();
-      expect(lastMethodOn1, 'pause');
-      expect(lastMethodOn2, isNull); // controller2 not called
+        await controller1.pause();
+        expect(lastMethodOn1, 'pause');
+        expect(lastMethodOn2, isNull); // controller2 not called
 
-      await controller2.resume();
-      expect(lastMethodOn2, 'resume');
-      expect(lastMethodOn1, 'pause'); // controller1 unchanged
+        await controller2.resume();
+        expect(lastMethodOn2, 'resume');
+        expect(lastMethodOn1, 'pause'); // controller1 unchanged
 
-      expect(controller1.viewId, 200);
-      expect(controller2.viewId, 201);
+        expect(controller1.viewId, 200);
+        expect(controller2.viewId, 201);
 
-      controller1.dispose();
-      controller2.dispose();
+        controller1.dispose();
+        controller2.dispose();
 
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel1, null);
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel2, null);
-    });
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel1, null);
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel2, null);
+      },
+    );
   });
 }

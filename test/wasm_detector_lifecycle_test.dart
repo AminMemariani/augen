@@ -20,7 +20,8 @@ void main() {
       // Intentionally a no-op. See file header for details.
       expect(true, isTrue);
     },
-    skip: 'Web-only: requires dart:js_interop / dart:ui_web; '
+    skip:
+        'Web-only: requires dart:js_interop / dart:ui_web; '
         'run via flutter test --platform chrome with a web harness.',
   );
 }

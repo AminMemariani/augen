@@ -119,7 +119,11 @@ abstract class AugenPlatformBackend {
 
   // Multi-user
   Future<void> createMultiUserSession(Map<String, dynamic> config);
-  Future<void> joinMultiUserSession(String sessionId, {String? displayName, String? password});
+  Future<void> joinMultiUserSession(
+    String sessionId, {
+    String? displayName,
+    String? password,
+  });
   Future<void> leaveMultiUserSession();
   Future<Map<String, dynamic>?> getMultiUserSession();
   Future<List<Map<String, dynamic>>> getMultiUserParticipants();

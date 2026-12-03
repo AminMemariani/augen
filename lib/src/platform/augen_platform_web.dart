@@ -85,7 +85,9 @@ class AugenPlatformWeb extends AugenPlatformBackend {
         return null;
       case 'removeMarkerTarget':
         final args = arguments as Map;
-        await removeMarkerTarget(args['targetId'] as String? ?? args['id'] as String);
+        await removeMarkerTarget(
+          args['targetId'] as String? ?? args['id'] as String,
+        );
         return null;
       case 'getMarkerTargets':
         return await getMarkerTargets() as T;
@@ -98,10 +100,14 @@ class AugenPlatformWeb extends AugenPlatformBackend {
       case 'getTrackedMarkers':
         return await getTrackedMarkers() as T;
       case 'setMarkerDetectionOptions':
-        await setMarkerDetectionOptions(Map<String, dynamic>.from(arguments as Map));
+        await setMarkerDetectionOptions(
+          Map<String, dynamic>.from(arguments as Map),
+        );
         return null;
       case 'addNodeToTrackedMarker':
-        await addNodeToTrackedMarker(Map<String, dynamic>.from(arguments as Map));
+        await addNodeToTrackedMarker(
+          Map<String, dynamic>.from(arguments as Map),
+        );
         return null;
       case 'removeNodeFromTrackedMarker':
         final args = arguments as Map;
@@ -248,12 +254,11 @@ class AugenPlatformWeb extends AugenPlatformBackend {
 
   @override
   Future<Map<String, dynamic>?> addAnchor(
-          Map<String, dynamic> position) async =>
-      _unsupportedWeb('addAnchor');
+    Map<String, dynamic> position,
+  ) async => _unsupportedWeb('addAnchor');
 
   @override
-  Future<void> removeAnchor(String id) async =>
-      _unsupportedWeb('removeAnchor');
+  Future<void> removeAnchor(String id) async => _unsupportedWeb('removeAnchor');
 
   // ===== Image tracking =====
 
@@ -324,8 +329,7 @@ class AugenPlatformWeb extends AugenPlatformBackend {
   }
 
   @override
-  Future<void> setMarkerDetectionOptions(
-          Map<String, dynamic> options) async {
+  Future<void> setMarkerDetectionOptions(Map<String, dynamic> options) async {
     _markerDetector.setOptions(ARMarkerDetectionOptions.fromMap(options));
   }
 
@@ -402,13 +406,11 @@ class AugenPlatformWeb extends AugenPlatformBackend {
       _unsupportedWeb('stopStateMachine');
 
   @override
-  Future<void> updateStateMachineParameters(
-          Map<String, dynamic> args) async =>
+  Future<void> updateStateMachineParameters(Map<String, dynamic> args) async =>
       _unsupportedWeb('updateStateMachineParameters');
 
   @override
-  Future<void> triggerStateMachineTransition(
-          Map<String, dynamic> args) async =>
+  Future<void> triggerStateMachineTransition(Map<String, dynamic> args) async =>
       _unsupportedWeb('triggerStateMachineTransition');
 
   @override
@@ -420,8 +422,7 @@ class AugenPlatformWeb extends AugenPlatformBackend {
       _unsupportedWeb('stopBlendTree');
 
   @override
-  Future<void> updateBlendTreeParameters(
-          Map<String, dynamic> args) async =>
+  Future<void> updateBlendTreeParameters(Map<String, dynamic> args) async =>
       _unsupportedWeb('updateBlendTreeParameters');
 
   @override
@@ -429,8 +430,7 @@ class AugenPlatformWeb extends AugenPlatformBackend {
       _unsupportedWeb('setAnimationLayerWeight');
 
   @override
-  Future<List<Map<String, dynamic>>> getAnimationLayers(
-          String nodeId) async =>
+  Future<List<Map<String, dynamic>>> getAnimationLayers(String nodeId) async =>
       _unsupportedWeb('getAnimationLayers');
 
   @override
@@ -468,8 +468,7 @@ class AugenPlatformWeb extends AugenPlatformBackend {
       _unsupportedWeb('removeNodeFromTrackedFace');
 
   @override
-  Future<List<Map<String, dynamic>>> getFaceLandmarks(
-          String faceId) async =>
+  Future<List<Map<String, dynamic>>> getFaceLandmarks(String faceId) async =>
       _unsupportedWeb('getFaceLandmarks');
 
   @override
@@ -491,8 +490,7 @@ class AugenPlatformWeb extends AugenPlatformBackend {
       _unsupportedWeb('getCloudAnchors');
 
   @override
-  Future<Map<String, dynamic>?> getCloudAnchor(
-          String cloudAnchorId) async =>
+  Future<Map<String, dynamic>?> getCloudAnchor(String cloudAnchorId) async =>
       _unsupportedWeb('getCloudAnchor');
 
   @override
@@ -560,8 +558,7 @@ class AugenPlatformWeb extends AugenPlatformBackend {
       _unsupportedWeb('setPhysicsEnabled');
 
   @override
-  Future<bool> isPhysicsEnabled() async =>
-      _unsupportedWeb('isPhysicsEnabled');
+  Future<bool> isPhysicsEnabled() async => _unsupportedWeb('isPhysicsEnabled');
 
   @override
   Future<void> setPhysicsConfig(Map<String, dynamic> config) async =>
@@ -612,8 +609,7 @@ class AugenPlatformWeb extends AugenPlatformBackend {
       _unsupportedWeb('getPhysicsConstraints');
 
   @override
-  Future<List<Map<String, dynamic>>> raycast(
-          Map<String, dynamic> args) async =>
+  Future<List<Map<String, dynamic>>> raycast(Map<String, dynamic> args) async =>
       _unsupportedWeb('raycast');
 
   // ===== Multi-user =====
@@ -623,8 +619,11 @@ class AugenPlatformWeb extends AugenPlatformBackend {
       _unsupportedWeb('createMultiUserSession');
 
   @override
-  Future<void> joinMultiUserSession(String sessionId, {String? displayName, String? password}) async =>
-      _unsupportedWeb('joinMultiUserSession');
+  Future<void> joinMultiUserSession(
+    String sessionId, {
+    String? displayName,
+    String? password,
+  }) async => _unsupportedWeb('joinMultiUserSession');
 
   @override
   Future<void> leaveMultiUserSession() async =>
@@ -723,8 +722,7 @@ class AugenPlatformWeb extends AugenPlatformBackend {
       _unsupportedWeb('isEnvironmentalProbesEnabled');
 
   @override
-  Future<void> setEnvironmentalProbeConfig(
-          Map<String, dynamic> config) async =>
+  Future<void> setEnvironmentalProbeConfig(Map<String, dynamic> config) async =>
       _unsupportedWeb('setEnvironmentalProbeConfig');
 
   @override
@@ -748,8 +746,7 @@ class AugenPlatformWeb extends AugenPlatformBackend {
       _unsupportedWeb('getEnvironmentalProbes');
 
   @override
-  Future<Map<String, dynamic>?> getEnvironmentalProbe(
-          String probeId) async =>
+  Future<Map<String, dynamic>?> getEnvironmentalProbe(String probeId) async =>
       _unsupportedWeb('getEnvironmentalProbe');
 
   @override

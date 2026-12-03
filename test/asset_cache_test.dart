@@ -21,12 +21,12 @@ void main() {
 
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMessageHandler('flutter/assets', (ByteData? message) async {
-        final key = utf8.decode(message!.buffer.asUint8List());
-        final bytes = bundleAssets[key];
-        if (bytes == null) return null;
-        bundleLoadCount++;
-        return ByteData.view(bytes.buffer);
-      });
+            final key = utf8.decode(message!.buffer.asUint8List());
+            final bytes = bundleAssets[key];
+            if (bytes == null) return null;
+            bundleLoadCount++;
+            return ByteData.view(bytes.buffer);
+          });
     });
 
     tearDown(() {
@@ -56,20 +56,22 @@ void main() {
       expect(identical(first, second), isTrue);
     });
 
-    test('different assets are cached independently with size accounting',
-        () async {
-      bundleAssets['a.glb'] = Uint8List(2048);
-      bundleAssets['b.glb'] = Uint8List(4096);
+    test(
+      'different assets are cached independently with size accounting',
+      () async {
+        bundleAssets['a.glb'] = Uint8List(2048);
+        bundleAssets['b.glb'] = Uint8List(4096);
 
-      await controller.debugLoadAsset('a.glb');
-      await controller.debugLoadAsset('b.glb');
-      await controller.debugLoadAsset('a.glb'); // cache hit
-      await controller.debugLoadAsset('b.glb'); // cache hit
+        await controller.debugLoadAsset('a.glb');
+        await controller.debugLoadAsset('b.glb');
+        await controller.debugLoadAsset('a.glb'); // cache hit
+        await controller.debugLoadAsset('b.glb'); // cache hit
 
-      expect(bundleLoadCount, 2);
-      expect(AugenController.debugAssetCacheEntryCount(), 2);
-      expect(AugenController.debugAssetCacheSizeBytes(), 2048 + 4096);
-    });
+        expect(bundleLoadCount, 2);
+        expect(AugenController.debugAssetCacheEntryCount(), 2);
+        expect(AugenController.debugAssetCacheSizeBytes(), 2048 + 4096);
+      },
+    );
 
     test('cache survives across controllers (static)', () async {
       bundleAssets['shared.glb'] = Uint8List(512);
@@ -82,8 +84,11 @@ void main() {
       controller = AugenController(7778);
 
       await controller.debugLoadAsset('shared.glb');
-      expect(bundleLoadCount, 1,
-          reason: 'static cache must survive controller recreation');
+      expect(
+        bundleLoadCount,
+        1,
+        reason: 'static cache must survive controller recreation',
+      );
       expect(AugenController.debugAssetCacheEntryCount(), 1);
     });
   });

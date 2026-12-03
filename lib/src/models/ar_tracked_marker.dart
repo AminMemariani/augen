@@ -51,7 +51,10 @@ class ARTrackedMarker {
       type: _parseMarkerType(map['type'] as String),
       position: Vector3.fromMap(map['position'] as Map),
       rotation: Quaternion.fromMap(map['rotation'] as Map),
-      transform: (map['transform'] as List).cast<num>().map((n) => n.toDouble()).toList(),
+      transform: (map['transform'] as List)
+          .cast<num>()
+          .map((n) => n.toDouble())
+          .toList(),
       corners: (map['corners'] as List)
           .map((c) => Vector2.fromMap(c as Map))
           .toList(),

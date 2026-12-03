@@ -48,3 +48,5 @@ flutter_*.log
 
 # ehAye artifacts
 .ehaye/artifacts/
+/.dojo/
+/.dojo-d/
